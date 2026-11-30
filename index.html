@@ -13,8 +13,12 @@
 @media(max-width:760px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:24px}.top{align-items:flex-start}.qhead{align-items:flex-start;flex-direction:column}.strategy-grid{grid-template-columns:1fr}.village-head{align-items:flex-start;flex-direction:column}}
 
 /* Theme switcher */
-.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;background:#304a55;color:#fff2cc;border:2px solid #648078;box-shadow:0 3px 0 #172b35;font-size:.88rem}
-.theme-toggle .theme-icon{font-size:1.2rem;line-height:1}
+.theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:78px;height:42px;padding:4px 8px;border-radius:999px;background:#294553;color:#fff2cc;border:2px solid #66827b;box-shadow:0 3px 0 #172b35;transition:background .25s,border-color .25s;vertical-align:middle}
+.theme-toggle .theme-icon{font-size:1.05rem;line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0004)}
+.theme-toggle .theme-knob{position:absolute;top:4px;left:38px;width:30px;height:30px;border-radius:50%;background:#f3c45e;box-shadow:0 2px 5px #0004;transition:transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+body[data-theme="light"] .theme-toggle{background:#d9e7ce;color:#425c43;border-color:#b5c99f;box-shadow:0 3px 0 #a9be93}
+body[data-theme="light"] .theme-toggle .theme-knob{transform:translateX(-34px);background:#fff4ce}
+.theme-toggle:focus-visible{outline:3px solid #ffc34f;outline-offset:3px}
 .hero:after{content:none}
 body[data-theme="light"]{--cream:#f5f0df;--paper:#fffdf5;--ink:#263b3b;--muted:#637775;--line:#d8dfd2;--shadow:0 12px 28px #53634b20;background:linear-gradient(145deg,#edf3e5,#f9f3e4 55%,#e5eee8);color:#263b3b}
 body[data-theme="light"] .theme-toggle{background:#ffe19a;color:#4c3b16;border-color:#e4bc5e;box-shadow:0 3px 0 #c89b3d}
@@ -44,11 +48,11 @@ body[data-theme="light"] .foot{color:#778b7b}
 body[data-theme="light"] .reportrow{border-color:#e0e5d9}
 body[data-theme="light"] .strategy-label{background:#d8e9c9;color:#35513a}
 body[data-theme="light"] .hr{background:#d8dfd2}
-@media(max-width:760px){.theme-toggle .theme-word{display:none}}
+
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">🌱</div><div><h1>Village Impact Quest</h1><p>CSR → Community Development Simulation</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Ganti tema"><span class="theme-icon" id="themeIcon">☀️</span><span class="theme-word" id="themeWord">Light mode</span></button><span class="pill">BETA • LEARNING GAME</span></div></header>
+<header class="top"><div class="brand"><div class="logo">🌱</div><div><h1>Village Impact Quest</h1><p>CSR → Community Development Simulation</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" onclick="toggleTheme()" aria-label="Ganti tema"><span class="theme-icon" aria-hidden="true">☀️</span><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-knob"></span></button><span class="pill">BETA • LEARNING GAME</span></div></header>
 <section id="home">
 <div class="hero"><div class="eyebrow">A COMMUNITY DEVELOPMENT QUEST</div><h2>Keputusan hari ini,<br>masa depan desa nanti.</h2><p>Jalani satu tahun program CSR sebagai pengelola program. Pahami kebutuhan warga, hadapi konflik kepentingan, kelola sumber daya, dan pastikan dampak tetap hidup setelah program berakhir.</p><div class="actions"><button onclick="showSetup('solo')">🎮 Mulai Solo</button><button class="secondary" onclick="showSetup('multi')">👥 Multiplayer</button></div></div>
 <div class="grid"><article class="card"><h3>🧭 Empat kuartal perjalanan desa</h3><p class="muted">Dari pemetaan kebutuhan hingga keberlanjutan program dan strategi keluar perusahaan.</p><div class="tab"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div></article><article class="card"><h3>📝 Belajar lewat refleksi</h3><p class="muted">Tulis refleksi di setiap kuartal dan dapatkan laporan akhir tahun berisi keputusan, indikator, anggaran, dan rekomendasi.</p></article></div>
@@ -69,7 +73,7 @@ body[data-theme="light"] .hr{background:#d8dfd2}
 <footer class="foot">Village Impact Quest • Simulasi pembelajaran CSR dan pembangunan sosial • Seluruh perusahaan dan kasus bersifat fiktif.</footer>
 </main>
 <script>
-function applyTheme(theme){let chosen=theme==="light"?"light":"dark";document.body.setAttribute("data-theme",chosen);let icon=$("themeIcon"),word=$("themeWord"),btn=$("themeToggle");if(icon)icon.textContent=chosen==="dark"?"☀️":"🌙";if(word)word.textContent=chosen==="dark"?"Light mode":"Dark mode";if(btn)btn.setAttribute("aria-label",chosen==="dark"?"Aktifkan light mode":"Aktifkan dark mode");try{localStorage.setItem("viq-theme",chosen)}catch(e){}}
+function applyTheme(theme){let chosen=theme==="light"?"light":"dark";document.body.setAttribute("data-theme",chosen);let btn=$("themeToggle");if(btn){btn.setAttribute("aria-checked",chosen==="dark"?"false":"true");btn.setAttribute("aria-label",chosen==="dark"?"Aktifkan light mode":"Aktifkan dark mode");}try{localStorage.setItem("viq-theme",chosen)}catch(e){}}
 function toggleTheme(){let next=document.body.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(next)}
 (function initTheme(){let saved="dark";try{saved=localStorage.getItem("viq-theme")||"dark"}catch(e){}document.body.setAttribute("data-theme",saved==="light"?"light":"dark");document.addEventListener("DOMContentLoaded",()=>applyTheme(document.body.getAttribute("data-theme")))})();
 const companies=[
